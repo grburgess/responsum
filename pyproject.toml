@@ -24,4 +24,4 @@ test = ["pytest", "pytest-cov"]
 source = "vcs"
 
 [tool.hatch.build.targets.sdist]
-exclude = [".github", ".travis.yml"]
+exclude = [".github"]
