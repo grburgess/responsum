@@ -1,10 +1,10 @@
-import pkg_resources
+from importlib.resources import files
 import os
 from shutil import copyfile
 
 
 def get_path_of_data_dir():
-    file_path = pkg_resources.resource_filename("responsum", "data")
+    file_path = str(files("responsum") / "data")
 
     return file_path
 

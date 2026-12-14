@@ -218,7 +218,7 @@ class IntervalSet(object):
         # like "-10 --5","-10 - -5", "-10-5", "5-10" and so on
 
         tokens = re.match(
-            "(\-?\+?[0-9]+\.?[0-9]*)\s*-\s*(\-?\+?[0-9]+\.?[0-9]*)", time_interval
+            r"(\-?\+?[0-9]+\.?[0-9]*)\s*-\s*(\-?\+?[0-9]+\.?[0-9]*)", time_interval
         ).groups()
 
         return [float(x) for x in tokens]

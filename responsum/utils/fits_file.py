@@ -1,7 +1,7 @@
 from astropy.io import fits
 import numpy as np
 import astropy.units as u
-import pkg_resources
+from importlib.metadata import version
 
 # NOTE: Much of this code comes from 3ML developed by Giacomo Vianello and myself ( J. Michael Burgess)
 
@@ -180,7 +180,7 @@ class FITSExtension(object):
                     )
 
                 # Make sure we are not dealing with objects
-                assert col_type != np.object and col_type != np.object_
+                assert col_type != object and col_type != np.object_
 
                 try:
 
@@ -197,7 +197,7 @@ class FITSExtension(object):
 
                     # see if it is a string array
 
-                    if test_value.dtype.type == np.string_:
+                    if test_value.dtype.type == np.bytes_:
 
                         max_string_length = max(column_data, key=len).dtype.itemsize
 
@@ -235,7 +235,7 @@ class FITSExtension(object):
 
         if creator is None:
             creator = "RESPONSUM v.%s" % (
-                pkg_resources.get_distribution("responsum").version
+                version("responsum")
             )
 
         self._hdu.header.set("CREATOR", creator, "(J. Burgess, jburgess@mpe.mpg.de)")
