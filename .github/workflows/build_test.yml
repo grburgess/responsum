@@ -102,10 +102,9 @@ jobs:
       run: |
         python -m pip install build
         python -m build
-    - uses: pypa/gh-action-pypi-publish@master
+    - uses: pypa/gh-action-pypi-publish@release/v1
       if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags')
       with:
-        user: __token__
         password: ${{ secrets.PYPI_UPLOAD_TOKEN }}
-        skip_existing: true
+        skip-existing: true
 
