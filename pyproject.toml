@@ -1,0 +1,27 @@
+[build-system]
+requires = ["hatchling", "hatch-vcs"]
+build-backend = "hatchling.build"
+
+[project]
+name = "responsum"
+dynamic = ["version"]
+description = "A generic dispersion response library"
+readme = "README.md"
+license = "GPL-3.0-only"
+license-files = ["LICENSE"]
+authors = [{ name = "J. Michael Burgess", email = "jmichaelburgess@gmail.com" }]
+requires-python = ">=3.9"
+dependencies = ["numpy", "matplotlib", "astropy", "scipy", "h5py"]
+
+[project.optional-dependencies]
+test = ["pytest", "pytest-cov"]
+
+[project.urls]
+"Bug Tracker" = "https://github.com/grburgess/responsum/issues"
+"Source Code" = "https://github.com/grburgess/responsum"
+
+[tool.hatch.version]
+source = "vcs"
+
+[tool.hatch.build.targets.sdist]
+exclude = [".github", ".travis.yml"]
